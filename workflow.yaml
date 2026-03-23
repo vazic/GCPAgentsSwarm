@@ -1,0 +1,14 @@
+main:
+  params: [args]
+  steps:
+    - call_dummy_agent:
+        call: http.post
+        args:
+          url: ${sys.get_env("SERVICE_URL") + "/generate"}
+          auth:
+            type: OIDC
+          body:
+            prompt: ${args.prompt}
+        result: agent_response
+    - return_result:
+        return: ${agent_response.body}
